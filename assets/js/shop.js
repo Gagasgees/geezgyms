@@ -5,7 +5,7 @@
 
 'use strict';
 
-const WA_NUMBER = '6281234567890'; // ← ganti dengan nomor WA aktif
+const WA_NUMBER = '62895424688302'; // ← ganti dengan nomor WA aktif
 
 const PRODUCTS = {
   'training-tee': {
