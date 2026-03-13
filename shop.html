@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop — GeezGym's Center</title>
+
+    <!-- Remix Icon -->
+    <link rel="stylesheet" href="assets/css/remixicon.css" />
+    <!-- Base CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/breakpoint.css" />
+    <!-- Shared form styles -->
+    <link rel="stylesheet" href="assets/css/member.css" />
+    <!-- Shop-specific styles -->
+    <link rel="stylesheet" href="assets/css/shop.css" />
+  </head>
+  <body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+      <nav class="nav container">
+
+        <!-- Logo -->
+        <a href="index.html" class="nav__logo">
+          <span class="nav__logo-name">GeezGym's</span>
+          <span class="nav__logo-sub">Center</span>
+        </a>
+
+        <!-- Nav Menu -->
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="index.html#home" class="nav__link">Home</a>
+            </li>
+            <li class="nav__item">
+              <a href="index.html#about" class="nav__link">About</a>
+            </li>
+            <li class="nav__item">
+              <a href="index.html#program" class="nav__link">Program</a>
+            </li>
+            <li class="nav__item">
+              <a href="index.html#pricing" class="nav__link">Pricing</a>
+            </li>
+            <li class="nav__item">
+              <a href="index.html#contact" class="nav__link">Contact</a>
+            </li>
+          </ul>
+
+          <!-- CTA Button -->
+          <a href="member.html" class="nav__btn">Get a Membership</a>
+
+          <!-- Close button (mobile) -->
+          <div class="nav__close" id="nav-close">
+            <i class="ri-close-line"></i>
+          </div>
+        </div>
+
+        <!-- Toggle button (mobile) -->
+        <div class="nav__toggle" id="nav-toggle">
+          <i class="ri-menu-line"></i>
+        </div>
+
+      </nav>
+    </header>
+    <!-- ===== END HEADER ===== -->
+
+    <!-- ===== MAIN ===== -->
+    <main class="shop-main">
+      <div class="shop-wrapper container">
+
+        <!-- LEFT PANEL -->
+        <aside class="shop-panel">
+          <div class="shop-panel__inner">
+
+            <div class="shop-panel__badge">
+              <i class="ri-shopping-bag-3-line"></i>
+              <span>GeezGym's Store</span>
+            </div>
+
+            <div class="shop-panel__product">
+              <div class="shop-panel__img-wrap">
+                <img id="panel-img" src="" alt="" class="shop-panel__img" />
+              </div>
+              <h2 class="shop-panel__name" id="panel-name">Select a Product</h2>
+              <div class="shop-panel__price" id="panel-price">$0.00</div>
+              <p class="shop-panel__desc" id="panel-desc">Browse the catalog and click a product to start your order.</p>
+            </div>
+
+            <div class="shop-panel__thumbs-label">All Products</div>
+            <div class="shop-panel__thumbs" id="panel-thumbs"></div>
+
+          </div>
+        </aside>
+
+        <!-- RIGHT: Order Form -->
+        <div class="shop-form-wrap">
+
+          <div class="shop-form-header">
+            <div class="shop-form-badge">
+              <i class="ri-shopping-cart-2-line"></i>
+              <span>Place Your Order</span>
+            </div>
+            <h2 class="shop-form-title">Complete Your <span>Purchase</span></h2>
+            <p class="shop-form-sub">Fill in your details and confirm your order via WhatsApp — we'll handle the rest.</p>
+          </div>
+
+          <form id="shop-form" novalidate autocomplete="off">
+
+            <!-- 01 Product Options -->
+            <div class="form-section">
+              <h3 class="form-section__title">
+                <span class="form-section__num">01</span> Product Options
+              </h3>
+
+              <input type="hidden" id="selectedProduct" name="selectedProduct" value="" />
+
+              <div class="form-group" id="size-group" style="display:none">
+                <label class="form-label">Size <span class="required">*</span></label>
+                <div class="shop-size-picker" id="size-picker"></div>
+                <input type="hidden" id="productSize" name="productSize" />
+                <span class="form-error" id="error-size"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="qty">Quantity <span class="required">*</span></label>
+                <div class="shop-qty-wrap">
+                  <button type="button" class="shop-qty-btn" id="qty-minus"><i class="ri-subtract-line"></i></button>
+                  <input type="number" id="qty" name="qty" class="shop-qty-input" value="1" min="1" max="10" readonly />
+                  <button type="button" class="shop-qty-btn" id="qty-plus"><i class="ri-add-line"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02 Customer Info -->
+            <div class="form-section">
+              <h3 class="form-section__title">
+                <span class="form-section__num">02</span> Customer Info
+              </h3>
+
+              <div class="form-row form-row--2">
+                <div class="form-group">
+                  <label class="form-label" for="shopFirstName">First Name <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-user-line"></i>
+                    <input type="text" id="shopFirstName" name="shopFirstName" class="form-input" placeholder="John" autocomplete="given-name" />
+                  </div>
+                  <span class="form-error" id="error-shopFirstName"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="shopLastName">Last Name <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-user-line"></i>
+                    <input type="text" id="shopLastName" name="shopLastName" class="form-input" placeholder="Doe" autocomplete="family-name" />
+                  </div>
+                  <span class="form-error" id="error-shopLastName"></span>
+                </div>
+              </div>
+
+              <div class="form-row form-row--2">
+                <div class="form-group">
+                  <label class="form-label" for="shopEmail">Email <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-mail-line"></i>
+                    <input type="email" id="shopEmail" name="shopEmail" class="form-input" placeholder="john@email.com" autocomplete="email" />
+                  </div>
+                  <span class="form-error" id="error-shopEmail"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="shopPhone">Phone <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-phone-line"></i>
+                    <input type="tel" id="shopPhone" name="shopPhone" class="form-input" placeholder="+62 812 xxx xxxx" autocomplete="tel" />
+                  </div>
+                  <span class="form-error" id="error-shopPhone"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="shopAddress">Delivery Address <span class="required">*</span></label>
+                <div class="form-input-wrap form-input-wrap--textarea">
+                  <i class="ri-map-pin-line"></i>
+                  <textarea id="shopAddress" name="shopAddress" class="form-input form-textarea"
+                            placeholder="Street address, building, unit..." rows="2"></textarea>
+                </div>
+                <span class="form-error" id="error-shopAddress"></span>
+              </div>
+
+              <div class="form-row form-row--2">
+                <div class="form-group">
+                  <label class="form-label" for="shopCity">City <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-building-line"></i>
+                    <input type="text" id="shopCity" name="shopCity" class="form-input" placeholder="New York" autocomplete="address-level2" />
+                  </div>
+                  <span class="form-error" id="error-shopCity"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="shopPostal">Postal Code <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-barcode-line"></i>
+                    <input type="text" id="shopPostal" name="shopPostal" class="form-input" placeholder="10001" autocomplete="postal-code" />
+                  </div>
+                  <span class="form-error" id="error-shopPostal"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="shopNotes">Order Notes <span class="form-label__opt">(optional)</span></label>
+                <div class="form-input-wrap form-input-wrap--textarea">
+                  <i class="ri-sticky-note-line"></i>
+                  <textarea id="shopNotes" name="shopNotes" class="form-input form-textarea"
+                            placeholder="Special requests or delivery instructions..." rows="2"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03 Order Summary -->
+            <div class="form-section">
+              <h3 class="form-section__title">
+                <span class="form-section__num">03</span> Order Summary
+              </h3>
+
+              <div class="payment-summary" id="order-summary">
+                <div class="payment-summary__header">
+                  <i class="ri-bill-line"></i> Order Summary
+                </div>
+                <div class="payment-summary__body">
+                  <div class="payment-summary__row">
+                    <span id="summary-product-name">No product selected</span>
+                    <span id="summary-product-price">—</span>
+                  </div>
+                  <div class="payment-summary__row" id="summary-size-row" style="display:none">
+                    <span>Size</span>
+                    <span id="summary-size">—</span>
+                  </div>
+                  <div class="payment-summary__row">
+                    <span>Quantity</span>
+                    <span id="summary-qty">× 1</span>
+                  </div>
+                  <div class="payment-summary__divider"></div>
+                  <div class="payment-summary__total">
+                    <span>Subtotal</span>
+                    <span class="payment-summary__total-price" id="summary-total">$0.00</span>
+                  </div>
+                </div>
+                <div class="payment-summary__note">
+                  <i class="ri-truck-line"></i> Shipping cost will be confirmed via WhatsApp.
+                </div>
+              </div>
+            </div>
+
+            <!-- Terms -->
+            <div class="form-group form-group--check">
+              <label class="form-checkbox">
+                <input type="checkbox" id="shopTerms" name="shopTerms" required />
+                <span class="form-checkbox__box"></span>
+                <span class="form-checkbox__text">
+                  I agree to the <a href="#" class="form-link">Terms &amp; Conditions</a> and
+                  <a href="#" class="form-link">Privacy Policy</a> of GeezGym's Center.
+                </span>
+              </label>
+              <span class="form-error" id="error-shopTerms"></span>
+            </div>
+
+            <!-- Buttons -->
+            <div class="member-form-actions">
+              <button type="submit" class="member-submit" id="shop-submit-btn">
+                <i class="ri-whatsapp-line"></i> Confirm via WhatsApp
+              </button>
+              <a href="index.html#merch" class="member-back-btn">
+                <i class="ri-arrow-left-line"></i> Back to Store
+              </a>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </main>
+    <!-- ===== END MAIN ===== -->
+
+      <!-- ===== CONTACT SECTION ===== -->
+      <section class="contact section" id="contact">
+        <div class="container">
+
+          <div class="contact__header">
+            <div class="contact__badge">
+              <i class="ri-map-pin-line"></i>
+              <span>Contact Us</span>
+            </div>
+            <h2 class="contact__title">Get In <span>Touch</span></h2>
+            <p class="contact__subtitle">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+          </div>
+
+          <div class="contact__wrapper">
+
+            <!-- Info -->
+            <div class="contact__info">
+              <div class="contact__info-item">
+                <div class="contact__info-icon"><i class="ri-map-pin-2-line"></i></div>
+                <div>
+                  <h4 class="contact__info-label">Our Location</h4>
+                  <p class="contact__info-text">123 Fitness Ave, Health District<br>New York, NY 10001</p>
+                </div>
+              </div>
+              <div class="contact__info-item">
+                <div class="contact__info-icon"><i class="ri-phone-line"></i></div>
+                <div>
+                  <h4 class="contact__info-label">Phone Number</h4>
+                  <p class="contact__info-text">+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                </div>
+              </div>
+              <div class="contact__info-item">
+                <div class="contact__info-icon"><i class="ri-mail-line"></i></div>
+                <div>
+                  <h4 class="contact__info-label">Email Address</h4>
+                  <p class="contact__info-text">hello@geezgym.com<br>support@geezgym.com</p>
+                </div>
+              </div>
+              <div class="contact__info-item">
+                <div class="contact__info-icon"><i class="ri-time-line"></i></div>
+                <div>
+                  <h4 class="contact__info-label">Working Hours</h4>
+                  <p class="contact__info-text">Mon – Fri: 5:00 AM – 11:00 PM<br>Sat – Sun: 6:00 AM – 10:00 PM</p>
+                </div>
+              </div>
+              <div class="contact__socials">
+                <a href="#" class="contact__social" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+                <a href="#" class="contact__social" aria-label="Facebook"><i class="ri-facebook-line"></i></a>
+                <a href="#" class="contact__social" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+                <a href="#" class="contact__social" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+              </div>
+            </div>
+
+            <!-- Form -->
+            <form class="contact__form" autocomplete="off">
+              <div class="contact__form-row">
+                <div class="contact__form-group">
+                  <label class="contact__label" for="contact-name">Full Name</label>
+                  <input class="contact__input" type="text" id="contact-name" placeholder="John Doe">
+                </div>
+                <div class="contact__form-group">
+                  <label class="contact__label" for="contact-email">Email Address</label>
+                  <input class="contact__input" type="email" id="contact-email" placeholder="john@email.com">
+                </div>
+              </div>
+              <div class="contact__form-group">
+                <label class="contact__label" for="contact-subject">Subject</label>
+                <input class="contact__input" type="text" id="contact-subject" placeholder="How can we help?">
+              </div>
+              <div class="contact__form-group">
+                <label class="contact__label" for="contact-message">Message</label>
+                <textarea class="contact__input contact__textarea" id="contact-message" placeholder="Tell us more..."></textarea>
+              </div>
+              <button type="submit" class="contact__submit">
+                <i class="ri-send-plane-line"></i> Send Message
+              </button>
+            </form>
+
+          </div>
+        </div>
+      </section>
+      <!-- ===== END CONTACT ===== -->
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+      <div class="container footer__container">
+
+        <div class="footer__top">
+
+          <!-- Brand -->
+          <div class="footer__brand">
+            <a href="index.html" class="footer__logo">
+              <span class="footer__logo-name">Geez<span>Gym</span></span>
+              <span class="footer__logo-sub">Center</span>
+            </a>
+            <p class="footer__brand-text">Transforming bodies, building discipline, and creating champions since 2015. Your journey to a stronger self starts here.</p>
+            <div class="footer__socials">
+              <a href="#" class="footer__social" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+              <a href="#" class="footer__social" aria-label="Facebook"><i class="ri-facebook-line"></i></a>
+              <a href="#" class="footer__social" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+              <a href="#" class="footer__social" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+              <a href="#" class="footer__social" aria-label="TikTok"><i class="ri-tiktok-line"></i></a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer__col">
+            <h4 class="footer__col-title">Quick Links</h4>
+            <ul class="footer__links">
+              <li><a href="index.html#home" class="footer__link"><i class="ri-arrow-right-s-line"></i> Home</a></li>
+              <li><a href="index.html#about" class="footer__link"><i class="ri-arrow-right-s-line"></i> About Us</a></li>
+              <li><a href="index.html#features" class="footer__link"><i class="ri-arrow-right-s-line"></i> Features</a></li>
+              <li><a href="index.html#services" class="footer__link"><i class="ri-arrow-right-s-line"></i> Programs</a></li>
+              <li><a href="index.html#trainers" class="footer__link"><i class="ri-arrow-right-s-line"></i> Trainers</a></li>
+              <li><a href="index.html#pricing" class="footer__link"><i class="ri-arrow-right-s-line"></i> Pricing</a></li>
+            </ul>
+          </div>
+
+          <!-- Products -->
+          <div class="footer__col">
+            <h4 class="footer__col-title">Our Products</h4>
+            <ul class="footer__links">
+              <li><a href="shop.html?item=training-tee"       class="footer__link"><i class="ri-arrow-right-s-line"></i> Training Tee</a></li>
+              <li><a href="shop.html?item=performance-shorts" class="footer__link"><i class="ri-arrow-right-s-line"></i> Performance Shorts</a></li>
+              <li><a href="shop.html?item=gym-hoodie"         class="footer__link"><i class="ri-arrow-right-s-line"></i> Gym Hoodie</a></li>
+              <li><a href="shop.html?item=water-bottle"       class="footer__link"><i class="ri-arrow-right-s-line"></i> Water Bottle</a></li>
+              <li><a href="shop.html?item=resistance-bands"   class="footer__link"><i class="ri-arrow-right-s-line"></i> Resistance Bands</a></li>
+              <li><a href="shop.html?item=gym-bag"            class="footer__link"><i class="ri-arrow-right-s-line"></i> Gym Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="footer__col footer__col--newsletter">
+            <h4 class="footer__col-title">Newsletter</h4>
+            <p class="footer__newsletter-text">Subscribe to get the latest tips, offers, and gym updates straight to your inbox.</p>
+            <form class="footer__newsletter-form">
+              <input class="footer__newsletter-input" type="email" placeholder="Your email address">
+              <button class="footer__newsletter-btn" type="submit"><i class="ri-send-plane-fill"></i></button>
+            </form>
+            <div class="footer__badges">
+              <span class="footer__badge"><i class="ri-shield-check-line"></i> No spam, ever</span>
+              <span class="footer__badge"><i class="ri-lock-line"></i> Unsubscribe anytime</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer__bottom">
+          <p class="footer__copy">&copy; 2026 GeezGym Center. All rights reserved.</p>
+          <div class="footer__bottom-links">
+            <a href="#" class="footer__bottom-link">Privacy Policy</a>
+            <a href="#" class="footer__bottom-link">Terms of Service</a>
+            <a href="#" class="footer__bottom-link">Cookie Policy</a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+    <!-- ===== END FOOTER ===== -->
+
+    <script src="assets/js/scrollrelavel.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/shop.js"></script>
+  </body>
+</html>

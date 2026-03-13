@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join Membership — GeezGym's Center</title>
+
+    <!-- Remix Icon -->
+    <link rel="stylesheet" href="assets/css/remixicon.css" />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/breakpoint.css" />
+
+    <!-- Member CSS -->
+    <link rel="stylesheet" href="assets/css/member.css" />
+  </head>
+  <body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+      <nav class="nav container">
+
+        <!-- Logo -->
+        <a href="index.html" class="nav__logo">
+          <span class="nav__logo-name">GeezGym's</span>
+          <span class="nav__logo-sub">Center</span>
+        </a>
+
+        <!-- Nav Menu -->
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="index.html#home" class="nav__link">Home</a>
+            </li>
+            <li class="nav__item">
+              <a href="index.html#about" class="nav__link">About</a>
+            </li>
+            <li class="nav__item">
+              <a href="index.html#program" class="nav__link">Program</a>
+            </li>
+            <li class="nav__item">
+              <a href="index.html#pricing" class="nav__link">Pricing</a>
+            </li>
+            <li class="nav__item">
+              <a href="index.html#contact" class="nav__link">Contact</a>
+            </li>
+          </ul>
+
+          <!-- CTA Button -->
+          <a href="member.html" class="nav__btn">Get a Membership</a>
+
+          <!-- Close button (mobile) -->
+          <div class="nav__close" id="nav-close">
+            <i class="ri-close-line"></i>
+          </div>
+        </div>
+
+        <!-- Toggle button (mobile) -->
+        <div class="nav__toggle" id="nav-toggle">
+          <i class="ri-menu-line"></i>
+        </div>
+
+      </nav>
+    </header>
+    <!-- ===== END HEADER ===== -->
+
+    <!-- ===== MAIN ===== -->
+    <main class="member-main">
+      <div class="member-wrapper">
+
+        <!-- Left Panel: Info -->
+        <div class="member-panel">
+          <div class="member-panel__content">
+            <span class="member-panel__badge">
+              <i class="ri-fire-fill"></i> Join GeezGym's
+            </span>
+            <h1 class="member-panel__title">
+              Start Your <span>Fitness</span><br>Journey Today
+            </h1>
+            <p class="member-panel__desc">
+              Fill in your details and choose the plan that fits your goals. One step away from transforming your body.
+            </p>
+
+            <!-- Plan Summary (dynamic) -->
+            <div class="plan-summary" id="plan-summary">
+              <div class="plan-summary__icon" id="plan-icon">
+                <i class="ri-medal-line"></i>
+              </div>
+              <div class="plan-summary__info">
+                <span class="plan-summary__label">Selected Plan</span>
+                <span class="plan-summary__name" id="plan-name">Starter</span>
+                <span class="plan-summary__price" id="plan-price">$29/mo</span>
+              </div>
+            </div>
+
+            <!-- Perks -->
+            <ul class="member-panel__perks">
+              <li><i class="ri-check-line"></i> No hidden fees</li>
+              <li><i class="ri-check-line"></i> Cancel anytime</li>
+              <li><i class="ri-check-line"></i> First session free</li>
+              <li><i class="ri-check-line"></i> Access to all facilities</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Panel: Form -->
+        <div class="member-form-wrap">
+          <div class="member-form-header">
+            <h2 class="member-form-header__title">Registration Form</h2>
+            <p class="member-form-header__sub">Complete all fields to activate your membership</p>
+          </div>
+
+          <form class="member-form" id="member-form" novalidate>
+
+            <!-- Step 1: Personal Info -->
+            <div class="form-section">
+              <h3 class="form-section__title">
+                <span class="form-section__num">01</span> Personal Information
+              </h3>
+
+              <div class="form-row form-row--2">
+                <div class="form-group">
+                  <label class="form-label" for="firstName">First Name <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-user-line"></i>
+                    <input type="text" id="firstName" name="firstName" class="form-input" placeholder="John" required />
+                  </div>
+                  <span class="form-error" id="error-firstName"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lastName">Last Name <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-user-line"></i>
+                    <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Doe" required />
+                  </div>
+                  <span class="form-error" id="error-lastName"></span>
+                </div>
+              </div>
+
+              <div class="form-row form-row--2">
+                <div class="form-group">
+                  <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-mail-line"></i>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="john@email.com" required />
+                  </div>
+                  <span class="form-error" id="error-email"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="phone">Phone Number <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-phone-line"></i>
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="+62 812 3456 7890" required />
+                  </div>
+                  <span class="form-error" id="error-phone"></span>
+                </div>
+              </div>
+
+              <div class="form-row form-row--2">
+                <div class="form-group">
+                  <label class="form-label" for="dob">Date of Birth <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-calendar-line"></i>
+                    <input type="date" id="dob" name="dob" class="form-input" required />
+                  </div>
+                  <span class="form-error" id="error-dob"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="gender">Gender <span class="required">*</span></label>
+                  <div class="form-input-wrap form-input-wrap--select">
+                    <i class="ri-user-heart-line"></i>
+                    <select id="gender" name="gender" class="form-input form-select" required>
+                      <option value="" disabled selected>Select gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Prefer not to say</option>
+                    </select>
+                    <i class="ri-arrow-down-s-line select-arrow"></i>
+                  </div>
+                  <span class="form-error" id="error-gender"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Membership Plan -->
+            <div class="form-section">
+              <h3 class="form-section__title">
+                <span class="form-section__num">02</span> Choose Your Plan
+              </h3>
+
+              <div class="plan-cards" id="plan-cards">
+
+                <label class="plan-card" data-plan="starter" data-price="$29/mo" data-icon="ri-medal-line">
+                  <input type="radio" name="plan" value="starter" class="plan-card__radio" />
+                  <div class="plan-card__inner">
+                    <i class="ri-medal-line plan-card__icon"></i>
+                    <div class="plan-card__info">
+                      <span class="plan-card__name">Starter</span>
+                      <span class="plan-card__price">$29/mo</span>
+                    </div>
+                    <i class="ri-check-line plan-card__check"></i>
+                  </div>
+                </label>
+
+                <label class="plan-card plan-card--popular" data-plan="pro" data-price="$59/mo" data-icon="ri-rocket-line">
+                  <input type="radio" name="plan" value="pro" class="plan-card__radio" />
+                  <div class="plan-card__inner">
+                    <i class="ri-rocket-line plan-card__icon"></i>
+                    <div class="plan-card__info">
+                      <span class="plan-card__name">Pro <span class="plan-card__tag">Popular</span></span>
+                      <span class="plan-card__price">$59/mo</span>
+                    </div>
+                    <i class="ri-check-line plan-card__check"></i>
+                  </div>
+                </label>
+
+                <label class="plan-card" data-plan="elite" data-price="$99/mo" data-icon="ri-vip-crown-line">
+                  <input type="radio" name="plan" value="elite" class="plan-card__radio" />
+                  <div class="plan-card__inner">
+                    <i class="ri-vip-crown-line plan-card__icon"></i>
+                    <div class="plan-card__info">
+                      <span class="plan-card__name">Elite</span>
+                      <span class="plan-card__price">$99/mo</span>
+                    </div>
+                    <i class="ri-check-line plan-card__check"></i>
+                  </div>
+                </label>
+
+                <label class="plan-card" data-plan="student" data-price="$19/mo" data-icon="ri-graduation-cap-line">
+                  <input type="radio" name="plan" value="student" class="plan-card__radio" />
+                  <div class="plan-card__inner">
+                    <i class="ri-graduation-cap-line plan-card__icon"></i>
+                    <div class="plan-card__info">
+                      <span class="plan-card__name">Student</span>
+                      <span class="plan-card__price">$19/mo</span>
+                    </div>
+                    <i class="ri-check-line plan-card__check"></i>
+                  </div>
+                </label>
+
+              </div>
+              <span class="form-error" id="error-plan"></span>
+            </div>
+
+            <!-- Step 3: Schedule -->
+            <div class="form-section">
+              <h3 class="form-section__title">
+                <span class="form-section__num">03</span> Schedule & Preferences
+              </h3>
+
+              <div class="form-row form-row--2">
+                <div class="form-group">
+                  <label class="form-label" for="startDate">Start Date <span class="required">*</span></label>
+                  <div class="form-input-wrap">
+                    <i class="ri-calendar-check-line"></i>
+                    <input type="date" id="startDate" name="startDate" class="form-input" required />
+                  </div>
+                  <span class="form-error" id="error-startDate"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="goal">Fitness Goal <span class="required">*</span></label>
+                  <div class="form-input-wrap form-input-wrap--select">
+                    <i class="ri-trophy-line"></i>
+                    <select id="goal" name="goal" class="form-input form-select" required>
+                      <option value="" disabled selected>Select your goal</option>
+                      <option value="weight-loss">Weight Loss</option>
+                      <option value="muscle-gain">Muscle Gain</option>
+                      <option value="endurance">Endurance & Cardio</option>
+                      <option value="flexibility">Flexibility & Yoga</option>
+                      <option value="general">General Fitness</option>
+                    </select>
+                    <i class="ri-arrow-down-s-line select-arrow"></i>
+                  </div>
+                  <span class="form-error" id="error-goal"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="emergency">Emergency Contact <span class="required">*</span></label>
+                <div class="form-input-wrap">
+                  <i class="ri-contacts-line"></i>
+                  <input type="text" id="emergency" name="emergency" class="form-input" placeholder="Name — Phone Number" required />
+                </div>
+                <span class="form-error" id="error-emergency"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="notes">Additional Notes <span class="form-label__opt">(optional)</span></label>
+                <div class="form-input-wrap form-input-wrap--textarea">
+                  <i class="ri-sticky-note-line"></i>
+                  <textarea id="notes" name="notes" class="form-input form-textarea" placeholder="Any medical condition, special requests, or questions..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Trainer, Class & Payment -->
+            <div class="form-section">
+              <h3 class="form-section__title">
+                <span class="form-section__num">04</span> Trainer, Class & Payment
+              </h3>
+
+              <div class="form-row form-row--2">
+                <div class="form-group">
+                  <label class="form-label" for="trainer">Personal Trainer <span class="form-label__opt">(optional)</span></label>
+                  <div class="form-input-wrap form-input-wrap--select">
+                    <i class="ri-user-star-line"></i>
+                    <select id="trainer" name="trainer" class="form-input form-select">
+                      <option value="">No trainer</option>
+                      <option value="trainer1" data-price="30">Alex Carter (+$30/mo)</option>
+                      <option value="trainer2" data-price="30">Maya Roberts (+$30/mo)</option>
+                      <option value="trainer3" data-price="30">Jordan Lee (+$30/mo)</option>
+                      <option value="trainer4" data-price="30">Sam Torres (+$30/mo)</option>
+                    </select>
+                    <i class="ri-arrow-down-s-line select-arrow"></i>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="classType">Group Class <span class="form-label__opt">(optional)</span></label>
+                  <div class="form-input-wrap form-input-wrap--select">
+                    <i class="ri-team-line"></i>
+                    <select id="classType" name="classType" class="form-input form-select">
+                      <option value="">No class add-on</option>
+                      <option value="weight" data-price="15">Weight Training (+$15/mo)</option>
+                      <option value="hiit" data-price="15">HIIT Blast (+$15/mo)</option>
+                      <option value="yoga" data-price="15">Yoga & Mindfulness (+$15/mo)</option>
+                      <option value="crossfit" data-price="20">CrossFit (+$20/mo)</option>
+                      <option value="personal" data-price="20">Personal Training (+$20/mo)</option>
+                    </select>
+                    <i class="ri-arrow-down-s-line select-arrow"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Summary -->
+              <div class="payment-summary" id="payment-summary">
+                <div class="payment-summary__header">
+                  <i class="ri-bill-line"></i> Payment Summary
+                </div>
+                <div class="payment-summary__body">
+                  <div class="payment-summary__row">
+                    <span>Membership Plan</span>
+                    <span id="summary-plan">—</span>
+                  </div>
+                  <div class="payment-summary__row" id="summary-trainer-row" style="display:none">
+                    <span>Personal Trainer</span>
+                    <span id="summary-trainer">+$30/mo</span>
+                  </div>
+                  <div class="payment-summary__row" id="summary-class-row" style="display:none">
+                    <span>Group Class</span>
+                    <span id="summary-class">+$15/mo</span>
+                  </div>
+                  <div class="payment-summary__divider"></div>
+                  <div class="payment-summary__total">
+                    <span>Total</span>
+                    <span class="payment-summary__total-price" id="summary-total">$0/mo</span>
+                  </div>
+                </div>
+                <div class="payment-summary__note">
+                  <i class="ri-information-line"></i> Payment confirmed via WhatsApp. No hidden fees.
+                </div>
+              </div>
+            </div>
+
+            <!-- Terms -->
+            <div class="form-group form-group--check">
+              <label class="form-checkbox">
+                <input type="checkbox" id="terms" name="terms" required />
+                <span class="form-checkbox__box"></span>
+                <span class="form-checkbox__text">
+                  I agree to the <a href="#" class="form-link">Terms & Conditions</a> and <a href="#" class="form-link">Privacy Policy</a> of GeezGym's Center.
+                </span>
+              </label>
+              <span class="form-error" id="error-terms"></span>
+            </div>
+
+            <!-- Submit via WhatsApp -->
+            <div class="member-form-actions">
+              <button type="submit" class="member-submit" id="submit-btn">
+                <i class="ri-whatsapp-line"></i> Confirm via WhatsApp
+              </button>
+
+              <!-- Back to Home -->
+              <a href="index.html" class="member-back-btn">
+                <i class="ri-arrow-left-line"></i> Back to Home
+              </a>
+            </div>
+
+          </form>
+        </div>
+        <!-- End Form -->
+
+      </div>
+    </main>
+
+      <!-- ===== CONTACT SECTION ===== -->
+      <section class="contact section" id="contact">
+        <div class="container">
+
+          <div class="contact__header">
+            <div class="contact__badge">
+              <i class="ri-map-pin-line"></i>
+              <span>Contact Us</span>
+            </div>
+            <h2 class="contact__title">Get In <span>Touch</span></h2>
+            <p class="contact__subtitle">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+          </div>
+
+          <div class="contact__wrapper">
+
+            <!-- Info -->
+            <div class="contact__info">
+              <div class="contact__info-item">
+                <div class="contact__info-icon"><i class="ri-map-pin-2-line"></i></div>
+                <div>
+                  <h4 class="contact__info-label">Our Location</h4>
+                  <p class="contact__info-text">123 Fitness Ave, Health District<br>New York, NY 10001</p>
+                </div>
+              </div>
+              <div class="contact__info-item">
+                <div class="contact__info-icon"><i class="ri-phone-line"></i></div>
+                <div>
+                  <h4 class="contact__info-label">Phone Number</h4>
+                  <p class="contact__info-text">+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                </div>
+              </div>
+              <div class="contact__info-item">
+                <div class="contact__info-icon"><i class="ri-mail-line"></i></div>
+                <div>
+                  <h4 class="contact__info-label">Email Address</h4>
+                  <p class="contact__info-text">hello@geezgym.com<br>support@geezgym.com</p>
+                </div>
+              </div>
+              <div class="contact__info-item">
+                <div class="contact__info-icon"><i class="ri-time-line"></i></div>
+                <div>
+                  <h4 class="contact__info-label">Working Hours</h4>
+                  <p class="contact__info-text">Mon – Fri: 5:00 AM – 11:00 PM<br>Sat – Sun: 6:00 AM – 10:00 PM</p>
+                </div>
+              </div>
+              <div class="contact__socials">
+                <a href="#" class="contact__social" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+                <a href="#" class="contact__social" aria-label="Facebook"><i class="ri-facebook-line"></i></a>
+                <a href="#" class="contact__social" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+                <a href="#" class="contact__social" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+              </div>
+            </div>
+
+            <!-- Form -->
+            <form class="contact__form" autocomplete="off">
+              <div class="contact__form-row">
+                <div class="contact__form-group">
+                  <label class="contact__label" for="contact-name">Full Name</label>
+                  <input class="contact__input" type="text" id="contact-name" placeholder="John Doe">
+                </div>
+                <div class="contact__form-group">
+                  <label class="contact__label" for="contact-email">Email Address</label>
+                  <input class="contact__input" type="email" id="contact-email" placeholder="john@email.com">
+                </div>
+              </div>
+              <div class="contact__form-group">
+                <label class="contact__label" for="contact-subject">Subject</label>
+                <input class="contact__input" type="text" id="contact-subject" placeholder="How can we help?">
+              </div>
+              <div class="contact__form-group">
+                <label class="contact__label" for="contact-message">Message</label>
+                <textarea class="contact__input contact__textarea" id="contact-message" placeholder="Tell us more..."></textarea>
+              </div>
+              <button type="submit" class="contact__submit">
+                <i class="ri-send-plane-line"></i> Send Message
+              </button>
+            </form>
+
+          </div>
+        </div>
+      </section>
+      <!-- ===== END CONTACT ===== -->
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+      <div class="container footer__container">
+
+        <div class="footer__top">
+
+          <!-- Brand -->
+          <div class="footer__brand">
+            <a href="index.html" class="footer__logo">
+              <span class="footer__logo-name">Geez<span>Gym</span></span>
+              <span class="footer__logo-sub">Center</span>
+            </a>
+            <p class="footer__brand-text">Transforming bodies, building discipline, and creating champions since 2015. Your journey to a stronger self starts here.</p>
+            <div class="footer__socials">
+              <a href="#" class="footer__social" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+              <a href="#" class="footer__social" aria-label="Facebook"><i class="ri-facebook-line"></i></a>
+              <a href="#" class="footer__social" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+              <a href="#" class="footer__social" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+              <a href="#" class="footer__social" aria-label="TikTok"><i class="ri-tiktok-line"></i></a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer__col">
+            <h4 class="footer__col-title">Quick Links</h4>
+            <ul class="footer__links">
+              <li><a href="index.html#home" class="footer__link"><i class="ri-arrow-right-s-line"></i> Home</a></li>
+              <li><a href="index.html#about" class="footer__link"><i class="ri-arrow-right-s-line"></i> About Us</a></li>
+              <li><a href="index.html#features" class="footer__link"><i class="ri-arrow-right-s-line"></i> Features</a></li>
+              <li><a href="index.html#services" class="footer__link"><i class="ri-arrow-right-s-line"></i> Programs</a></li>
+              <li><a href="index.html#trainers" class="footer__link"><i class="ri-arrow-right-s-line"></i> Trainers</a></li>
+              <li><a href="index.html#pricing" class="footer__link"><i class="ri-arrow-right-s-line"></i> Pricing</a></li>
+            </ul>
+          </div>
+
+          <!-- Programs -->
+          <div class="footer__col">
+            <h4 class="footer__col-title">Programs</h4>
+            <ul class="footer__links">
+              <li><a href="index.html#services" class="footer__link"><i class="ri-arrow-right-s-line"></i> Weight Training</a></li>
+              <li><a href="index.html#services" class="footer__link"><i class="ri-arrow-right-s-line"></i> Cardio Fitness</a></li>
+              <li><a href="index.html#services" class="footer__link"><i class="ri-arrow-right-s-line"></i> Yoga & Pilates</a></li>
+              <li><a href="index.html#services" class="footer__link"><i class="ri-arrow-right-s-line"></i> CrossFit</a></li>
+              <li><a href="index.html#services" class="footer__link"><i class="ri-arrow-right-s-line"></i> Boxing</a></li>
+              <li><a href="index.html#services" class="footer__link"><i class="ri-arrow-right-s-line"></i> Nutrition Plan</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="footer__col footer__col--newsletter">
+            <h4 class="footer__col-title">Newsletter</h4>
+            <p class="footer__newsletter-text">Subscribe to get the latest tips, offers, and gym updates straight to your inbox.</p>
+            <form class="footer__newsletter-form">
+              <input class="footer__newsletter-input" type="email" placeholder="Your email address">
+              <button class="footer__newsletter-btn" type="submit"><i class="ri-send-plane-fill"></i></button>
+            </form>
+            <div class="footer__badges">
+              <span class="footer__badge"><i class="ri-shield-check-line"></i> No spam, ever</span>
+              <span class="footer__badge"><i class="ri-lock-line"></i> Unsubscribe anytime</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer__bottom">
+          <p class="footer__copy">&copy; 2026 GeezGym Center. All rights reserved.</p>
+          <div class="footer__bottom-links">
+            <a href="#" class="footer__bottom-link">Privacy Policy</a>
+            <a href="#" class="footer__bottom-link">Terms of Service</a>
+            <a href="#" class="footer__bottom-link">Cookie Policy</a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+    <!-- ===== END FOOTER ===== -->
+
+    <!-- ===== SUCCESS MODAL ===== -->
+    <div class="success-modal" id="success-modal" hidden>
+      <div class="success-modal__backdrop"></div>
+      <div class="success-modal__box">
+        <div class="success-modal__icon">
+          <i class="ri-checkbox-circle-fill"></i>
+        </div>
+        <h2 class="success-modal__title">You're In! 🎉</h2>
+        <p class="success-modal__desc">
+          Welcome to <strong>GeezGym's Center</strong>! Your membership has been registered. 
+          We'll send a confirmation email shortly.
+        </p>
+        <div class="success-modal__info" id="success-info"></div>
+        <a href="index.html" class="success-modal__btn">
+          <i class="ri-home-line"></i> Back to Home
+        </a>
+      </div>
+    </div>
+
+    <!-- Main JS (nav mobile) -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/scrollrelavel.js"></script>
+    <!-- Member JS -->
+    <script src="assets/js/member.js"></script>
+  </body>
+</html>

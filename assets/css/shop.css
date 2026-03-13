@@ -1,0 +1,329 @@
+/* ============================================================
+   SHOP PAGE — shop.css
+   Reuses form-*, payment-summary, member-submit from member.css
+   ============================================================ */
+
+/* ===========================
+   LAYOUT
+=========================== */
+.shop-main {
+  padding: 5.5rem 1.25rem 4rem;
+  min-height: 100dvh;
+}
+
+.shop-wrapper {
+  max-width: 1140px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ===========================
+   LEFT PANEL
+=========================== */
+.shop-panel {
+  width: 100%;
+}
+
+.shop-panel__inner {
+  background: linear-gradient(160deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Badge */
+.shop-panel__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(0, 200, 83, 0.12);
+  border: 1px solid rgba(0, 200, 83, 0.25);
+  border-radius: 50px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  width: fit-content;
+}
+
+.shop-panel__badge i {
+  font-size: 0.9rem;
+}
+
+/* Product showcase */
+.shop-panel__product {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.shop-panel__img-wrap {
+  width: 100%;
+  aspect-ratio: 1.2 / 1;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shop-panel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.shop-panel__img-wrap:hover .shop-panel__img {
+  transform: scale(1.04);
+}
+
+.shop-panel__name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  line-height: 1.3;
+}
+
+.shop-panel__price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+}
+
+.shop-panel__desc {
+  font-size: 0.82rem;
+  color: var(--text-color-muted);
+  line-height: 1.6;
+}
+
+/* Thumbnails */
+.shop-panel__thumbs-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: -0.5rem;
+}
+
+.shop-panel__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.shop-thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.shop-thumb:hover {
+  border-color: rgba(0, 200, 83, 0.4);
+  transform: translateY(-2px);
+}
+
+.shop-thumb--active {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(0, 200, 83, 0.2);
+}
+
+.shop-thumb__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===========================
+   RIGHT FORM WRAP
+=========================== */
+.shop-form-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Form header */
+.shop-form-header {
+  margin-bottom: 2rem;
+}
+
+.shop-form-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(0, 200, 83, 0.1);
+  border: 1px solid rgba(0, 200, 83, 0.2);
+  border-radius: 50px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 0.9rem;
+}
+
+.shop-form-badge i {
+  font-size: 0.9rem;
+}
+
+.shop-form-title {
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 800;
+  color: var(--text-color);
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+.shop-form-title span {
+  color: var(--primary-color);
+}
+
+.shop-form-sub {
+  font-size: 0.87rem;
+  color: var(--text-color-muted);
+  line-height: 1.6;
+}
+
+/* ===========================
+   SIZE PICKER
+=========================== */
+.shop-size-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.1rem;
+}
+
+.shop-size-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-color-muted);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.shop-size-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.shop-size-btn--active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 200, 83, 0.3);
+}
+
+/* ===========================
+   QUANTITY STEPPER
+=========================== */
+.shop-qty-wrap {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.shop-qty-btn {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text-color-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.shop-qty-btn:hover {
+  background: rgba(0, 200, 83, 0.12);
+  color: var(--primary-color);
+}
+
+.shop-qty-input {
+  width: 3rem;
+  text-align: center;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 700;
+  -moz-appearance: textfield;
+  outline: none;
+}
+
+.shop-qty-input::-webkit-inner-spin-button,
+.shop-qty-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (min-width: 768px) {
+  .shop-main {
+    padding: 8rem 2rem 4rem;
+  }
+
+  .shop-panel__thumbs {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .shop-main {
+    padding: 8.5rem 3.5rem 4rem;
+  }
+
+  .shop-wrapper {
+    grid-template-columns: 320px 1fr;
+    gap: 2.5rem;
+  }
+
+  .shop-panel__inner {
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  .shop-panel__thumbs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+   .shop-main {
+    padding: 9rem 3.5rem 4rem;
+  }
+
+  .shop-wrapper {
+    grid-template-columns: 360px 1fr;
+  }
+}
